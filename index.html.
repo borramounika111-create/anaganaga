@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anaganaga AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101322;color:#fff}
+header{text-align:center;padding:28px 15px;background:#191e35}
+header h1{color:#ffcf70;margin:0 0 8px}
+header p{color:#c5c9da;margin:0}
+main{max-width:760px;margin:28px auto;padding:20px}
+.panel{background:#1b2139;padding:22px;border-radius:16px;margin-bottom:18px}
+h2{font-size:19px;margin-top:0;color:#ffcf70}
+label{display:block;margin:16px 0 8px}
+textarea,input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #454d6c;background:#11172a;color:white}
+textarea{min-height:150px;resize:vertical}
+input[type=file]{background:#11172a}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#ffbd59;color:#191322;font-weight:bold;font-size:16px;cursor:pointer}
+.note{color:#bbc2d7;font-size:13px;line-height:1.6}
+#status{margin-top:15px;color:#ffcf70;line-height:1.5}
+footer{text-align:center;color:#929ab4;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🐰 Anaganaga AI Studio</h1>
+<p>Create beautiful Telugu animal moral stories</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>1. Your Story</h2>
+<label>Story title</label>
+<input id="title" value="నిజాయితీకి దక్కిన బహుమతి">
+<label>Telugu story script</label>
+<textarea id="story" placeholder="Paste your Telugu story here...">మీకు దారిలో బంగారు నాణేల సంచి దొరికితే... మీరేం చేస్తారు?
+
+ఒకరోజు చిన్ని అనే తెల్ల కుందేలుకు అడవిలో ఒక సంచి కనిపించింది. ఆ సంచిలో మెరిసే బంగారు నాణేలు ఉన్నాయి! అది తనది కాదని భావించిన చిన్ని, యజమాని కోసం వెతకడం మొదలుపెట్టింది. అంతలో ఒక జింక ఏడుస్తూ అక్కడికి వచ్చింది. తన బంగారు నాణేల సంచి పోయిందని చెప్పింది. వెంటనే చిన్ని ఆ సంచిని జింకకు తిరిగి ఇచ్చింది. జింక ఎంతో సంతోషించి చిన్ని నిజాయితీని మెచ్చుకుంది.
+
+నీతి: నిజాయితీ ఎప్పుడూ గొప్ప బహుమతిని ఇస్తుంది!</textarea>
+</section>
+
+<section class="panel">
+<h2>2. Telugu Voice Recording</h2>
+<label>Upload your voice (MP3 or WAV)</label>
+<input id="audio" type="file" accept="audio/mpeg,audio/wav,audio/*">
+<p class="note">Upload your Telugu narration recording.</p>
+</section>
+
+<section class="panel">
+<h2>3. Character Reference</h2>
+<label>Upload Chinni the white rabbit image</label>
+<input id="character" type="file" accept="image/*">
+<p class="note">Use the same character reference to help maintain consistency.</p>
+</section>
+
+<section class="panel">
+<h2>4. Video Settings</h2>
+<label>Animation style</label>
+<select id="style">
+<option>Beautiful 3D cartoon animation</option>
+<option>Realistic 3D animation</option>
+</select>
+<label>Video format</label>
+<select id="format">
+<option value="9:16">9:16 - YouTube Shorts</option>
+<option value="16:9">16:9 - YouTube video</option>
+</select>
+<label>Video length</label>
+<select id="duration">
+<option value="60">Around 60 seconds</option>
+<option value="30">Around 30 seconds</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>5. Generate Your Video</h2>
+<p class="note">The video-generation engine is not connected yet. We will connect and test a free service before using your recording or generation quota.</p>
+<button onclick="checkInputs()">Check My Project</button>
+<div id="status"></div>
+</section>
+</main>
+
+<footer>Anaganaga Kathalu Telugu · Anaganaga AI Studio</footer>
+
+<script>
+function checkInputs(){
+ const story=document.getElementById('story').value.trim();
+ const audio=document.getElementById('audio').files[0];
+ const character=document.getElementById('character').files[0];
+ const status=document.getElementById('status');
+
+ if(!story){status.textContent="Please enter your Telugu story.";return;}
+ if(!audio){status.textContent="Please upload your Telugu voice recording.";return;}
+ if(!character){status.textContent="Please upload Chinni's character image.";return;}
+
+ status.textContent="Your project details are ready! The AI video engine still needs to be connected. No video has been generated.";
+}
+</script>
+</body>
+</html>
